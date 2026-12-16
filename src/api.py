@@ -41,7 +41,7 @@ class UmpanBalik(BaseModel):
 def _bangun_rag() -> RAG:
     from src.retrieval import Retriever
     ambang = json.loads((ROOT / "reports" / "ambang.json").read_text())["ambang"]
-    rag = RAG(Retriever(), Konfigurasi(reranker=RERANKER, ambang=ambang, top_k=3))
+    rag = RAG(Retriever(tambahan=True), Konfigurasi(reranker=RERANKER, ambang=ambang, top_k=3))
     from src.generator import buat_generator
     rag.generator = buat_generator()
     rag.jawab("pemanasan sistem")

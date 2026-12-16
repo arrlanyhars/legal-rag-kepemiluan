@@ -50,7 +50,7 @@ Datanya diunduh otomatis oleh `scripts/siapkan_data.py`.
 Set uji (40 pertanyaan yang bisa dijawab dan 8 di luar topik) tidak dipakai untuk menyetel, jadi angkanya lebih rendah dan lebih mendekati kenyataan. Set dev ikut dipakai untuk memilih metode dan ambang. Hasilnya bagus kalau pertanyaan memakai istilah yang mirip peraturan. Untuk pertanyaan pendek dengan bahasa sehari-hari
 hasilnya jauh lebih rendah.
 
-Detail: [docs/EVALUASI.md](docs/EVALUASI.md), [docs/analisis_kesalahan_dev.md](docs/analisis_kesalahan_dev.md), [docs/MODEL_CARD.md](docs/MODEL_CARD.md).
+Detail: [docs/EVALUASI.md](docs/EVALUASI.md), [docs/analisis_kesalahan_dev.md](docs/analisis_kesalahan_dev.md), [docs/MODEL_CARD.md](docs/MODEL_CARD.md), [docs/INFRA.md](docs/INFRA.md) (server, penyimpanan data, cara menambah peraturan).
 
 ## Cara menjalankan
 

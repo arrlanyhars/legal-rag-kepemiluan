@@ -101,10 +101,10 @@ dan keyakinan median turun ke 5.454, sehingga 2 alarm menyala.
 ## Isi folder
 
 ```
-src/        kode sistem: chunking, retrieval, alur RAG, generator LLM, API
+src/        kode sistem: chunking, retrieval, alur RAG, tag topik, generator LLM, API
 web/        halaman web
 scripts/    evaluasi, kalibrasi ambang, pemantauan, simulasi, pembuat dokumen
-tests/      5 berkas tes
+tests/      6 berkas tes
 notebooks/  demo end-to-end (output tersimpan)
 colab/      notebook untuk Google Colab
 data/eval/  set dev dan set uji

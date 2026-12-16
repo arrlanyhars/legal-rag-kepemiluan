@@ -74,7 +74,7 @@ async function kirim() {
     const catatan = d.catatan_llm ? `<p class="kecil">Ringkasan model tidak dipakai (${esc(d.catatan_llm)}), jadi yang ditampilkan kutipan langsung.</p>` : "";
     const jawaban = d.jawaban.split("\n\n").map(p => `<p${p.startsWith("Perhatian:") ? ' class="perhatian"' : ""}>${esc(perAyat(p))}</p>`).join("");
     const sumber = d.sumber.map((s, i) => `<details ${i === 0 ? "open" : ""}><summary>${s.pasal ? esc(s.pasal) + ", " : ""}${esc(s.judul)}</summary>
-      <p class="kutipan">${esc(perAyat(s.teks))}</p><p class="kecil">${s.bab ? esc(s.bab) + ". " : ""}Halaman ${s.halaman}, baris ${esc(s.baris)}. Skor kecocokan ${angka(s.skor)}.</p></details>`).join("");
+      <p class="kutipan">${esc(perAyat(s.teks))}</p><p class="kecil">${s.tag && s.tag.length ? "Topik: " + esc(s.tag.join(", ")) + ". " : ""}${s.bab ? esc(s.bab) + ". " : ""}Halaman ${s.halaman}, baris ${esc(s.baris)}. Skor kecocokan ${angka(s.skor)}.</p></details>`).join("");
     $("hasil").innerHTML = `<p class="kecil">${cara}${waktu}</p><div class="jawaban">${jawaban}</div>${catatan}${d.fallback ? "" : "<h2>Dasar hukum</h2>" + sumber}
       <div class="umpan kecil">Apakah ini membantu?<button class="teks-tautan" onclick="balas('${d.id}', true)">Ya</button><button class="teks-tautan" onclick="balas('${d.id}', false)">Tidak</button></div>`;
   } catch (e) { $("hasil").innerHTML = `<p>Terjadi kesalahan: ${esc(e.message)}</p>`; }

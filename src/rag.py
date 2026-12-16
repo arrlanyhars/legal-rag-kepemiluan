@@ -18,6 +18,7 @@ import pandas as pd
 from typing import Optional
 
 from src.chunking import judul_pendek
+from src.tag import tag_domain
 
 
 # Kosakata sehari-hari yang berbeda dari istilah di peraturan. Perluasan ditambahkan di belakang
@@ -41,6 +42,15 @@ def perluas_istilah(q: str) -> str:
 def _bersih(x):
     """NaN pandas (kolom kosong) tidak bisa diserialisasi ke JSON; ganti jadi None."""
     return None if x is None or (not isinstance(x, str) and pd.isna(x)) else x
+
+
+def rentang_baris(c) -> str:
+    """'3-20', atau '22 sampai halaman 20 baris 13' kalau Pasalnya menyambung ke halaman berikut."""
+    awal, akhir = int(c["baris_awal"]), int(c["baris_akhir"])
+    hal_akhir = c.get("halaman_akhir")
+    if _bersih(hal_akhir) is not None and int(hal_akhir) > int(c["halaman_awal"]):
+        return f"{awal} sampai halaman {int(hal_akhir)} baris {akhir}"
+    return f"{awal}-{akhir}"
 
 
 def tahun_dari_judul(judul: str) -> Optional[int]:
@@ -109,7 +119,7 @@ class RAG:
         for i, s in urut[: self.cfg.top_k]:
             c = self.r.chunks.iloc[i]
             out.append({"chunk_id": c["chunk_id"], "judul": c["judul"], "pasal": _bersih(c["pasal"]), "bab": _bersih(c["bab"]),
-                        "tahun": tahun_dari_judul(c["judul"]), "halaman": int(c["halaman_awal"]), "baris": f"{int(c['baris_awal'])}-{int(c['baris_akhir'])}",
+                        "tahun": tahun_dari_judul(c["judul"]), "tag": tag_domain(c["judul"]), "halaman": int(c["halaman_awal"]), "baris": rentang_baris(c),
                         "skor": round(float(s), 4), "teks": c["teks"], "dokumen": c["dokumen"]})
         return out
 

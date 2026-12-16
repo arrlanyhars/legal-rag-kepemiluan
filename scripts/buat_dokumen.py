@@ -190,7 +190,7 @@ Datanya diunduh otomatis oleh `scripts/siapkan_data.py`.
 {catatan_uji} Hasilnya bagus kalau pertanyaan memakai istilah yang mirip peraturan. Untuk pertanyaan pendek dengan bahasa sehari-hari
 hasilnya jauh lebih rendah.
 
-Detail: [docs/EVALUASI.md](docs/EVALUASI.md), [docs/analisis_kesalahan_dev.md](docs/analisis_kesalahan_dev.md), [docs/MODEL_CARD.md](docs/MODEL_CARD.md).
+Detail: [docs/EVALUASI.md](docs/EVALUASI.md), [docs/analisis_kesalahan_dev.md](docs/analisis_kesalahan_dev.md), [docs/MODEL_CARD.md](docs/MODEL_CARD.md), [docs/INFRA.md](docs/INFRA.md) (server, penyimpanan data, cara menambah peraturan).
 
 ## Cara menjalankan
 
@@ -285,7 +285,7 @@ dan keyakinan median turun ke {m2["keyakinan_median"]}, sehingga {len(m2["alarm"
 ## Isi folder
 
 ```
-src/        kode sistem: chunking, retrieval, alur RAG, generator LLM, API
+src/        kode sistem: chunking, retrieval, alur RAG, tag topik, generator LLM, API
 web/        halaman web
 scripts/    evaluasi, kalibrasi ambang, pemantauan, simulasi, pembuat dokumen
 tests/      {len(list((ROOT / "tests").glob("test_*.py")))} berkas tes

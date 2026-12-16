@@ -7,6 +7,7 @@ __pycache__/
 *.zip
 # data besar: dibuat ulang oleh scripts/siapkan_data.py dan scripts/evaluasi_lengkap.sh
 data_raw/
+data/tambahan/
 data/processed/emb_*.npy
 data/processed/chunks.jsonl
 logs/permintaan.jsonl
