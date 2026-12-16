@@ -1,0 +1,6 @@
+,Hit@1,Hit@3,Hit@5,Hit@10,MRR,ms/soal
+bm25,0.522,0.609,0.681,0.768,0.589,41.9
+dense paraphrase-multilingual-MiniLM-L12-v2,0.188,0.29,0.362,0.435,0.273,786.1
+hybrid (rrf) paraphrase-multilingual-MiniLM-L12-v2,0.261,0.464,0.594,0.71,0.413,48.4
+dense multilingual-e5-base,0.594,0.725,0.768,0.855,0.68,4624.4
+hybrid (rrf) multilingual-e5-base,0.507,0.725,0.797,0.841,0.632,57.3

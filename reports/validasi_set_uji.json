@@ -1,0 +1,32 @@
+{
+  "per_sheet": {
+    "Anggota 1 (putri)": {
+      "terisi": 10,
+      "skip": 0,
+      "kosong": 0
+    },
+    "Anggota 2": {
+      "terisi": 10,
+      "skip": 0,
+      "kosong": 0
+    },
+    "Anggota 3": {
+      "terisi": 10,
+      "skip": 0,
+      "kosong": 0
+    },
+    "Anggota 4": {
+      "terisi": 10,
+      "skip": 0,
+      "kosong": 0
+    },
+    "Di luar topik": {
+      "terisi": 8
+    }
+  },
+  "peringatan": [],
+  "total": {
+    "dapat_dijawab": 40,
+    "di_luar_topik": 8
+  }
+}

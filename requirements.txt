@@ -1,0 +1,17 @@
+# Lingkungan yang dipakai: Python 3.13 di macOS (Apple Silicon). Bisa juga di Google Colab.
+numpy
+pandas
+scikit-learn
+sentence-transformers
+rank-bm25
+openpyxl
+tabulate
+matplotlib
+fastapi
+uvicorn
+httpx
+pydantic
+pytest
+nbformat
+nbconvert
+ipykernel

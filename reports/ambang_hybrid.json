@@ -1,0 +1,16 @@
+{
+  "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "auc": 0.992,
+  "ambang": 3.5009,
+  "youden": 0.9275,
+  "tpr_dapat_dijawab": 0.9275,
+  "tnr_di_luar_topik": 1.0,
+  "skor_dapat_dijawab": {
+    "min": 0.239,
+    "median": 7.375
+  },
+  "skor_di_luar_topik": {
+    "median": -1.71,
+    "max": 3.371
+  }
+}

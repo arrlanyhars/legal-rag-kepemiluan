@@ -1,0 +1,12 @@
+[Unit]
+Description=Asisten Regulasi Kepemiluan
+After=network.target
+
+[Service]
+User=__USER__
+WorkingDirectory=__DIR__
+ExecStart=__DIR__/.venv/bin/python -m uvicorn src.api:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

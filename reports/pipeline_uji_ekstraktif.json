@@ -1,0 +1,32 @@
+{
+  "set": "uji",
+  "mode": "ekstraktif",
+  "n_dapat_dijawab": 40,
+  "n_di_luar_topik": 8,
+  "Hit@1": 0.4,
+  "Hit@3": 0.6,
+  "akurasi_sitasi": 0.475,
+  "akurasi_sitasi_dengan_pasal_kembar": 0.475,
+  "jawaban_llm_dibuang_pemeriksaan": null,
+  "galat_api": null,
+  "model_llm": null,
+  "recall_jawaban_rata2": 0.77,
+  "fallback_benar_di_luar_topik": 1.0,
+  "fallback_keliru_pada_yang_dapat_dijawab": 0.35,
+  "latency_ms": {
+    "retrieval": {
+      "p50": 18.1,
+      "p95": 21.6
+    },
+    "rerank": {
+      "p50": 174.7,
+      "p95": 220.2
+    },
+    "total": {
+      "p50": 193.1,
+      "p95": 238.6
+    }
+  },
+  "ambang": 3.3758,
+  "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+}

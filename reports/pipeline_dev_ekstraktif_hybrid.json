@@ -1,0 +1,49 @@
+{
+  "set": "dev",
+  "mode": "ekstraktif",
+  "n_dapat_dijawab": 69,
+  "n_di_luar_topik": 20,
+  "Hit@1": 0.696,
+  "Hit@3": 0.826,
+  "akurasi_sitasi": 0.812,
+  "akurasi_sitasi_dengan_pasal_kembar": 0.826,
+  "jawaban_llm_dibuang_pemeriksaan": null,
+  "recall_jawaban_rata2": 0.877,
+  "fallback_benar_di_luar_topik": 1.0,
+  "fallback_keliru_pada_yang_dapat_dijawab": 0.072,
+  "latency_ms": {
+    "retrieval": {
+      "p50": 46.3,
+      "p95": 66.9
+    },
+    "rerank": {
+      "p50": 148.1,
+      "p95": 187.4
+    },
+    "total": {
+      "p50": 198.0,
+      "p95": 245.4
+    }
+  },
+  "ambang": 3.5009,
+  "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "per_asal": {
+    "pasal": {
+      "n": 56,
+      "Hit@1": 0.75,
+      "Hit@3": 0.911,
+      "akurasi_sitasi": 0.911,
+      "akurasi_sitasi_dengan_pasal_kembar": 0.929,
+      "fallback_keliru": 0.0
+    },
+    "awam": {
+      "n": 13,
+      "Hit@1": 0.462,
+      "Hit@3": 0.462,
+      "akurasi_sitasi": 0.385,
+      "akurasi_sitasi_dengan_pasal_kembar": 0.385,
+      "fallback_keliru": 0.385,
+      "fakta_muncul_di_top3": 0.538
+    }
+  }
+}

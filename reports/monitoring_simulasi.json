@@ -1,0 +1,25 @@
+{
+  "minggu_1": {
+    "permintaan": 93,
+    "error_rate": 0.0,
+    "fallback_rate": 0.086,
+    "latency_p50_ms": 159.3,
+    "latency_p95_ms": 188.7,
+    "keyakinan_median": 8.196,
+    "llm_dibuang_rate": 0.0,
+    "alarm": []
+  },
+  "minggu_2": {
+    "permintaan": 72,
+    "error_rate": 0.0,
+    "fallback_rate": 0.7222,
+    "latency_p50_ms": 165.4,
+    "latency_p95_ms": 197.9,
+    "keyakinan_median": 5.454,
+    "llm_dibuang_rate": 0.0,
+    "alarm": [
+      "fallback rate 72% > 35%",
+      "keyakinan median 5.454 turun jauh dari baseline 8.168"
+    ]
+  }
+}

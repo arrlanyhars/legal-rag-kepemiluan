@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asisten Regulasi Kepemiluan</title>
+<style>
+  :root { color-scheme:light; --teks:#161616; --redup:#5c5c5c; --garis:#c9c9c9; --tautan:#14427a; --serif:Charter,"Bitstream Charter",Cambria,Georgia,serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--teks); font:15px/1.6 "Helvetica Neue",Arial,sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:32px 20px 64px; }
+  header { border-bottom:2px solid var(--teks); padding-bottom:10px; margin-bottom:20px; }
+  h1 { font:700 1.55rem/1.25 var(--serif); margin:0 0 2px; }
+  header p { margin:0; color:var(--redup); }
+  form { display:flex; }
+  input[type=text] { flex:1; min-width:0; padding:8px 10px; border:1px solid #767676; border-radius:2px 0 0 2px; font:inherit; color:inherit; background:#fff; }
+  #tombol { padding:8px 20px; border:1px solid var(--teks); border-radius:0 2px 2px 0; background:var(--teks); color:#fff; font:inherit; cursor:pointer; }
+  #tombol:disabled { opacity:.55; cursor:wait; }
+  input:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--tautan); outline-offset:2px; }
+  .kecil { color:var(--redup); font-size:.86rem; }
+  #opsi-llm { display:block; margin-top:8px; }
+  #opsi-llm[hidden] { display:none; }
+  .contoh { margin-top:16px; }
+  .contoh ul { margin:2px 0 0; padding-left:18px; }
+  .teks-tautan { border:0; padding:0; background:none; font:inherit; color:var(--tautan); text-decoration:underline; text-align:left; cursor:pointer; }
+  #hasil:not(:empty) { margin-top:28px; border-top:1px solid var(--garis); padding-top:16px; }
+  h2 { font:700 1.05rem var(--serif); margin:28px 0 6px; }
+  .jawaban { font:1.08rem/1.65 var(--serif); margin:8px 0; }
+  .jawaban p { margin:0 0 10px; white-space:pre-line; }
+  .jawaban p.perhatian { border-left:3px solid var(--teks); padding-left:12px; font-size:.97rem; }
+  details { border-bottom:1px solid var(--garis); padding:8px 0; }
+  summary { cursor:pointer; color:var(--tautan); }
+  details p { margin:6px 0 4px; }
+  .kutipan { font-family:var(--serif); white-space:pre-line; margin-left:16px; }
+  details .kecil { margin-left:16px; }
+  .umpan { margin-top:16px; }
+  .umpan .teks-tautan { margin-left:8px; }
+  footer { margin-top:40px; border-top:1px solid var(--garis); padding-top:10px; color:var(--redup); font-size:.82rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Asisten Regulasi Kepemiluan</h1>
+    <p>Pencarian ketentuan dalam 378 peraturan pemilu dan pemilihan</p>
+  </header>
+  <form id="f"><input id="q" type="text" maxlength="500" placeholder="Tulis pertanyaan" autofocus aria-label="Pertanyaan"><button id="tombol">Cari</button></form>
+  <label class="kecil" id="opsi-llm" hidden><input type="checkbox" id="llm" checked> Ringkas jawaban dengan model bahasa (<span id="model"></span>). Pertanyaan akan dikirim ke penyedia model.</label>
+  <div class="contoh"><span class="kecil">Contoh pertanyaan:</span><ul id="contoh"></ul></div>
+  <div id="hasil" aria-live="polite"></div>
+  <footer>Alat bantu pencarian peraturan, bukan nasihat hukum. Peraturan dari tahun yang berbeda bisa muncul bersamaan, jadi periksa tahunnya.</footer>
+</main>
+<script>
+const CONTOH = ["Berapa lama masa kampanye pemilu presiden?", "Kapan PPS dibentuk dan dibubarkan?", "Siapa yang menetapkan hakim khusus tindak pidana pemilihan?", "Bagaimana cara membuat nasi goreng?"];
+const $ = (id) => document.getElementById(id);
+CONTOH.forEach(c => { const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.className = "teks-tautan"; b.textContent = c; b.onclick = () => { $("q").value = c; kirim(); }; li.appendChild(b); $("contoh").appendChild(li); });
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Tiap ayat di baris sendiri; rujukan "ayat (2)" di tengah kalimat tidak ikut dipecah.
+const perAyat = (s) => String(s).replace(/(?<!ayat) (\(\d+\) )(?=[A-Z])/g, "\n$1");
+const angka = (x) => Number(x).toLocaleString("id-ID", {maximumFractionDigits: 2});
+async function kirim() {
+  const q = $("q").value.trim(); if (!q) return;
+  $("tombol").disabled = true; $("hasil").innerHTML = '<p class="kecil">Mencari...</p>';
+  try {
+    const r = await fetch("/tanya", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({pertanyaan:q, mode: !$("opsi-llm").hidden && $("llm").checked ? "llm" : "ekstraktif"})});
+    if (!r.ok) {
+      let pesan = "server mengembalikan kode " + r.status;
+      try { const e = await r.json(); if (e.detail) pesan = typeof e.detail === "string" ? e.detail : "pertanyaan tidak valid"; } catch (_) {}
+      throw new Error(pesan);
+    }
+    const d = await r.json();
+    const cara = d.fallback ? "Tidak ada ketentuan yang cukup sesuai." : d.mode === "llm" ? "Diringkas oleh model bahasa dari ketentuan di bawah." : "Dikutip langsung dari peraturan.";
+    const waktu = d.latency_ms.total ? ` (${angka(d.latency_ms.total / 1000)} detik)` : "";
+    const catatan = d.catatan_llm ? `<p class="kecil">Ringkasan model tidak dipakai (${esc(d.catatan_llm)}), jadi yang ditampilkan kutipan langsung.</p>` : "";
+    const jawaban = d.jawaban.split("\n\n").map(p => `<p${p.startsWith("Perhatian:") ? ' class="perhatian"' : ""}>${esc(perAyat(p))}</p>`).join("");
+    const sumber = d.sumber.map((s, i) => `<details ${i === 0 ? "open" : ""}><summary>${s.pasal ? esc(s.pasal) + ", " : ""}${esc(s.judul)}</summary>
+      <p class="kutipan">${esc(perAyat(s.teks))}</p><p class="kecil">${s.bab ? esc(s.bab) + ". " : ""}Halaman ${s.halaman}, baris ${esc(s.baris)}. Skor kecocokan ${angka(s.skor)}.</p></details>`).join("");
+    $("hasil").innerHTML = `<p class="kecil">${cara}${waktu}</p><div class="jawaban">${jawaban}</div>${catatan}${d.fallback ? "" : "<h2>Dasar hukum</h2>" + sumber}
+      <div class="umpan kecil">Apakah ini membantu?<button class="teks-tautan" onclick="balas('${d.id}', true)">Ya</button><button class="teks-tautan" onclick="balas('${d.id}', false)">Tidak</button></div>`;
+  } catch (e) { $("hasil").innerHTML = `<p>Terjadi kesalahan: ${esc(e.message)}</p>`; }
+  $("tombol").disabled = false;
+}
+async function balas(id, benar) { await fetch("/umpan-balik", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({id, benar})}); document.querySelector(".umpan").textContent = "Terima kasih atas umpan baliknya."; }
+fetch("/info").then(r => r.json()).then(i => { if (i.llm) { $("model").textContent = i.model; $("opsi-llm").hidden = false; } }).catch(() => {});
+$("f").onsubmit = (e) => { e.preventDefault(); kirim(); };
+</script>
+</body>
+</html>

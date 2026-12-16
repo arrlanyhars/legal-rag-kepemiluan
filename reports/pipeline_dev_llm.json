@@ -1,0 +1,34 @@
+{
+  "set": "dev",
+  "mode": "llm",
+  "n_dapat_dijawab": 56,
+  "n_di_luar_topik": 10,
+  "Hit@1": 0.75,
+  "Hit@3": 0.893,
+  "akurasi_sitasi": 0.893,
+  "akurasi_sitasi_dengan_pasal_kembar": 0.911,
+  "jawaban_llm_dibuang_pemeriksaan": 0.697,
+  "recall_jawaban_rata2": 0.847,
+  "fallback_benar_di_luar_topik": 1.0,
+  "fallback_keliru_pada_yang_dapat_dijawab": 0.0,
+  "latency_ms": {
+    "retrieval": {
+      "p50": 59.8,
+      "p95": 78.3
+    },
+    "rerank": {
+      "p50": 197.4,
+      "p95": 253.1
+    },
+    "generasi": {
+      "p50": 2398.9,
+      "p95": 5386.8
+    },
+    "total": {
+      "p50": 2368.0,
+      "p95": 5549.0
+    }
+  },
+  "ambang": 2.562,
+  "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+}
