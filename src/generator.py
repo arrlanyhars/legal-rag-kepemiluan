@@ -1,4 +1,4 @@
-"""Penyusun jawaban dengan model bahasa (opsional): lewat API (Gemini/OpenAI) atau model lokal.
+"""Penyusun jawaban dengan model bahasa (opsional): lewat API (Gemini/OpenAI/SumoPod) atau model lokal.
 
 Model hanya boleh meringkas Pasal yang diberikan, lalu hasilnya dicek:
   1. setiap Pasal yang disebut harus ada di sumber yang diberikan
@@ -76,12 +76,13 @@ def muat_env(path: Path = ROOT / ".env") -> None:
 
 PENYEDIA = {
     "gemini": {"kunci": "GEMINI_API_KEY", "model": "gemini-3.5-flash-lite"},
-    "openai": {"kunci": "OPENAI_API_KEY", "model": "gpt-6-luna"},
+    "openai": {"kunci": "OPENAI_API_KEY", "model": "gpt-6-luna", "url": "https://api.openai.com/v1"},
+    "sumopod": {"kunci": "SUMOPOD_API_KEY", "model": "gpt-6-luna", "url": "https://ai.sumopod.com/v1"},
 }
 
 
 class GeneratorAPI:
-    """Menyusun jawaban lewat API Gemini atau OpenAI. Kunci dikirim lewat header, tidak lewat URL."""
+    """Menyusun jawaban lewat API Gemini, OpenAI, atau SumoPod (format OpenAI). Kunci dikirim lewat header, tidak lewat URL."""
 
     def __init__(self, penyedia: str, kunci: str, model: str | None = None, klien=None):
         import httpx
@@ -102,7 +103,7 @@ class GeneratorAPI:
             bagian = r.json()["candidates"][0]["content"]["parts"]
             teks = "".join(p.get("text", "") for p in bagian if not p.get("thought"))
         else:
-            r = self.klien.post("https://api.openai.com/v1/chat/completions",
+            r = self.klien.post(PENYEDIA[self.penyedia]["url"] + "/chat/completions",
                                 headers={"Authorization": f"Bearer {self._kunci}"}, json={
                                     "model": self.nama,
                                     "messages": [{"role": "system", "content": SISTEM}, {"role": "user", "content": prompt}]})

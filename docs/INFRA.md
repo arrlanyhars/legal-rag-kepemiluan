@@ -12,7 +12,7 @@ flowchart LR
     A --> D[(chunks.jsonl dan vektor di memori)]
     A --> M[model e5 dan reranker]
   end
-  A -. hanya kalau API key diisi .-> X[Gemini API]
+  A -. hanya kalau API key diisi .-> X[API LLM]
 ```
 
 | Bagian | Isi |

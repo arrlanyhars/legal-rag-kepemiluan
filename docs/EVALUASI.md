@@ -74,17 +74,19 @@ Jumlah: 40 pertanyaan yang bisa dijawab dan 8 di luar topik. Set ini tidak dipak
 
 ## Mode LLM
 
-|                     |   Kutipan langsung |   LLM (gemini-3.5-flash-lite) |
-|:--------------------|-------------------:|------------------------------:|
-| Hit@3               |              0.855 |                         0.855 |
-| Akurasi sitasi      |              0.841 |                         0.841 |
-| Sah ditolak keliru  |              0.058 |                         0.058 |
-| Latency median (ms) |            177.4   |                      1593.4   |
+|                     |   Kutipan langsung |   LLM (gpt-6-luna) |
+|:--------------------|-------------------:|-------------------:|
+| Hit@3               |              0.855 |              0.855 |
+| Akurasi sitasi      |              0.841 |              0.841 |
+| Sah ditolak keliru  |              0.058 |              0.058 |
+| Latency median (ms) |            177.4   |           1808.3   |
 
-Cara mencari Pasalnya sama, jadi tiga angka pertama tidak berubah. Dari 65 jawaban, 5 diganti kutipan langsung:
-3 tidak lolos pemeriksaan dan 2 karena API gagal.
+Cara mencari Pasalnya sama, jadi tiga angka pertama tidak berubah. Dari 65 jawaban, 3 diganti kutipan langsung:
+3 tidak lolos pemeriksaan dan 0 karena API gagal.
 
-Pemeriksaan hanya mencocokkan nomor Pasal dan angka, tidak memeriksa makna. Waktu uji coba, model pernah menulis kampanye berlangsung
+Kami juga sempat mencoba Gemini (gemini-3.5-flash-lite) di set dev yang sama: Hit@3 dan akurasi sitasi sama, 5 dari 65 jawaban diganti kutipan langsung.
+
+Pemeriksaan hanya mencocokkan nomor Pasal dan angka, tidak memeriksa makna. Waktu uji coba awal, model pernah menulis kampanye berlangsung
 "selama 25 hari" padahal di peraturan tertulis "sejak 25 hari setelah penetapan daftar calon tetap", dan itu lolos. Prompt sudah kami perbaiki
 untuk kasus tersebut, tapi ketepatan isi jawaban belum dievaluasi menyeluruh. Sumber asli tetap ditampilkan di bawah jawaban.
 

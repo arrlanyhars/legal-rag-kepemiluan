@@ -41,7 +41,7 @@ Bukan untuk:
 | Rerank | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` pada 30 kandidat |
 | Ambang fallback | 3.3758 pada skor reranker, dipilih di set dev (Youden) |
 | Jawaban | kutipan langsung Pasal teratas, plus ketentuan terkait dan peringatan sumber lebih baru |
-| Mode LLM (opsional) | `gemini-3.5-flash-lite` meringkas tiga Pasal teratas, lalu hasilnya dicek |
+| Mode LLM (opsional) | `gpt-6-luna` meringkas tiga Pasal teratas, lalu hasilnya dicek |
 
 Hasil di set dev (69 pertanyaan yang bisa dijawab, 20 di luar topik):
 

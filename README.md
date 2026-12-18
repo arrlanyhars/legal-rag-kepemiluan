@@ -1,7 +1,7 @@
 # Asisten Regulasi Kepemiluan (Legal RAG)
 
 Tanya jawab seputar peraturan kepemiluan Indonesia. Pertanyaan dicocokkan ke Pasal di 378 peraturan (1945 sampai 2024),
-lalu Pasalnya ditampilkan lengkap dengan nama peraturan, halaman, dan baris. Jawabannya juga bisa diringkas dengan LLM (Gemini atau OpenAI).
+lalu Pasalnya ditampilkan lengkap dengan nama peraturan, halaman, dan baris. Jawabannya juga bisa diringkas dengan LLM (lewat SumoPod AI, OpenAI, atau Gemini).
 Pertanyaan di luar cakupan tidak dijawab. Alat ini untuk membantu mencari, bukan nasihat hukum.
 
 Final project bootcamp, use case: *Indonesian Legal RAG Assistant*.
@@ -66,8 +66,8 @@ python3.13 -m venv .venv
 
 Pertama kali, embedding dihitung dulu (sekitar 5 menit di MacBook Pro RAM 64 GB) dan disimpan di `data/processed/`.
 
-Untuk mode LLM, salin `.env.example` menjadi `.env` lalu isi `GEMINI_API_KEY` (atau `OPENAI_API_KEY` dengan `LLM_PENYEDIA=openai`).
-Berkas `.env` tidak ikut ke GitHub. Di paket gratis Gemini, isi pertanyaan dipakai Google untuk memperbaiki produknya.
+Untuk mode LLM, salin `.env.example` menjadi `.env` lalu isi `SUMOPOD_API_KEY` dan `LLM_PENYEDIA=sumopod` (atau `OPENAI_API_KEY` dengan `openai`, atau `GEMINI_API_KEY` dengan `gemini`).
+Berkas `.env` tidak ikut ke GitHub. Kalau memakai Gemini paket gratis, isi pertanyaan dipakai Google untuk memperbaiki produknya.
 
 Versi Google Colab ada di `colab/Legal_RAG_Colab.ipynb` (hanya kutipan langsung, tanpa mode LLM).
 

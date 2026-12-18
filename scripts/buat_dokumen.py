@@ -37,7 +37,7 @@ def muat():
         "fin": js("pipeline_dev_ekstraktif.json"),
         "hyb": js("pipeline_dev_ekstraktif_hybrid.json"),
         "llm": js("pipeline_dev_llm.json"),
-        "api": js("pipeline_dev_llm_gemini-3.5-flash-lite.json"),
+        "api": js("pipeline_dev_llm_gpt-6-luna.json"),
         "amb": js("ambang.json"),
         "mon": js("monitoring_simulasi.json"),
         "uji": js("pipeline_uji_ekstraktif.json"),
@@ -73,7 +73,7 @@ def ringkas_llm(d):
 
 def bagian_llm(d):
     a, f = d["api"], d["fin"]
-    det = pd.read_csv(R / "pipeline_dev_llm_gemini-3.5-flash-lite_detail.csv")
+    det = pd.read_csv(R / "pipeline_dev_llm_gpt-6-luna_detail.csv")
     jwb = det[~det["fallback"]]
     alasan = jwb["llm_alasan"].dropna().astype(str)
     n_galat = int(alasan.str.startswith("galat").sum())
@@ -85,7 +85,9 @@ def bagian_llm(d):
 Cara mencari Pasalnya sama, jadi tiga angka pertama tidak berubah. Dari {len(jwb)} jawaban, {len(alasan)} diganti kutipan langsung:
 {len(alasan) - n_galat} tidak lolos pemeriksaan dan {n_galat} karena API gagal.
 
-Pemeriksaan hanya mencocokkan nomor Pasal dan angka, tidak memeriksa makna. Waktu uji coba, model pernah menulis kampanye berlangsung
+Kami juga sempat mencoba Gemini (gemini-3.5-flash-lite) di set dev yang sama: Hit@3 dan akurasi sitasi sama, 5 dari 65 jawaban diganti kutipan langsung.
+
+Pemeriksaan hanya mencocokkan nomor Pasal dan angka, tidak memeriksa makna. Waktu uji coba awal, model pernah menulis kampanye berlangsung
 "selama 25 hari" padahal di peraturan tertulis "sejak 25 hari setelah penetapan daftar calon tetap", dan itu lolos. Prompt sudah kami perbaiki
 untuk kasus tersebut, tapi ketepatan isi jawaban belum dievaluasi menyeluruh. Sumber asli tetap ditampilkan di bawah jawaban."""
 
@@ -148,7 +150,7 @@ def buat_readme(d):
     teks = f"""# Asisten Regulasi Kepemiluan (Legal RAG)
 
 Tanya jawab seputar peraturan kepemiluan Indonesia. Pertanyaan dicocokkan ke Pasal di {n_doc} peraturan (1945 sampai 2024),
-lalu Pasalnya ditampilkan lengkap dengan nama peraturan, halaman, dan baris. Jawabannya juga bisa diringkas dengan LLM (Gemini atau OpenAI).
+lalu Pasalnya ditampilkan lengkap dengan nama peraturan, halaman, dan baris. Jawabannya juga bisa diringkas dengan LLM (lewat SumoPod AI, OpenAI, atau Gemini).
 Pertanyaan di luar cakupan tidak dijawab. Alat ini untuk membantu mencari, bukan nasihat hukum.
 
 Final project bootcamp, use case: *Indonesian Legal RAG Assistant*.
@@ -206,8 +208,8 @@ python3.13 -m venv .venv
 
 Pertama kali, embedding dihitung dulu (sekitar 5 menit di MacBook Pro RAM 64 GB) dan disimpan di `data/processed/`.
 
-Untuk mode LLM, salin `.env.example` menjadi `.env` lalu isi `GEMINI_API_KEY` (atau `OPENAI_API_KEY` dengan `LLM_PENYEDIA=openai`).
-Berkas `.env` tidak ikut ke GitHub. Di paket gratis Gemini, isi pertanyaan dipakai Google untuk memperbaiki produknya.
+Untuk mode LLM, salin `.env.example` menjadi `.env` lalu isi `SUMOPOD_API_KEY` dan `LLM_PENYEDIA=sumopod` (atau `OPENAI_API_KEY` dengan `openai`, atau `GEMINI_API_KEY` dengan `gemini`).
+Berkas `.env` tidak ikut ke GitHub. Kalau memakai Gemini paket gratis, isi pertanyaan dipakai Google untuk memperbaiki produknya.
 
 Versi Google Colab ada di `colab/Legal_RAG_Colab.ipynb` (hanya kutipan langsung, tanpa mode LLM).
 

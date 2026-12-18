@@ -220,6 +220,7 @@ def test_galat_api_llm_diganti_jawaban_ekstraktif_dan_tercatat_alasannya():
 @pytest.mark.parametrize("penyedia,balasan", [
     ("gemini", {"candidates": [{"content": {"parts": [{"text": "pikir", "thought": True}, {"text": "Jawab (Pasal 1)."}]}}]}),
     ("openai", {"choices": [{"message": {"content": "Jawab (Pasal 1)."}}]}),
+    ("sumopod", {"choices": [{"message": {"content": "Jawab (Pasal 1)."}}]}),
 ])
 def test_generator_api_membaca_balasan_dan_tidak_menaruh_kunci_di_url(penyedia, balasan):
     dilihat = {}
@@ -231,6 +232,8 @@ def test_generator_api_membaca_balasan_dan_tidak_menaruh_kunci_di_url(penyedia, 
     gen = GeneratorAPI(penyedia, "kunci-uji", klien=httpx.Client(transport=httpx.MockTransport(tangani)))
     assert gen.jawab("tanya", [{"judul": "J", "pasal": "Pasal 1", "teks": "Pasal 1 isi"}]) == "Jawab (Pasal 1)."
     assert "kunci-uji" not in dilihat["url"] and "kunci-uji" in " ".join(dilihat["header"].values())
+    if penyedia == "sumopod":
+        assert dilihat["url"] == "https://ai.sumopod.com/v1/chat/completions"
 
 
 def test_peringatan_lebih_baru_juga_muncul_di_jawaban_llm():
