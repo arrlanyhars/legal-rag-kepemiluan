@@ -14,7 +14,7 @@ Final project bootcamp, use case: *Indonesian Legal RAG Assistant*.
 - Fahrul R.
 - Gilang A. H.
 - Karenza B.
-- Putri Azzahra
+- Putri Zahra
 
 ## Cara kerja
 
