@@ -20,7 +20,7 @@ flowchart LR
 | Server | Ubuntu 24.04, 2 vCPU, 4 GB RAM. Aplikasi memakai sekitar 1,5 GB |
 | Aplikasi | FastAPI, dijalankan sebagai layanan systemd (`deploy/legal-rag.service`) |
 | Akses | domain diarahkan ke IP server, nginx meneruskan ke aplikasi, sertifikat Let's Encrypt diperpanjang otomatis |
-| Mode LLM | dimatikan di server demo, jadi API key tidak disimpan di sana |
+| Mode LLM | menyala di server demo. Tanpa key, jawaban berupa kutipan langsung |
 
 ## Penyimpanan data
 
